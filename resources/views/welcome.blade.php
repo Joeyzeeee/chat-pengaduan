@@ -81,15 +81,6 @@
                     Mulai Lapor Sekarang
                 </a>
             </div>
-
-            <div class="pt-4 flex justify-center">
-                <a href="#statistik" aria-label="Gulir ke statistik"
-                   class="w-10 h-10 rounded-full bg-white/10 border border-white/15 text-slate-200 hover:bg-white/20 hover:text-white inline-flex items-center justify-center transition">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                    </svg>
-                </a>
-            </div>
         </section>
     </div>
 
