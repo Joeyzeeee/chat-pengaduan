@@ -8,7 +8,7 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('login') }}" class="mt-6 space-y-4">
+    <form id="login-form" method="POST" action="{{ route('login') }}" class="mt-6 space-y-4">
         @csrf
 
         <div>
@@ -52,4 +52,37 @@
             Lupa kata sandi? Hubungi staf sarpras untuk atur ulang sementara.
         </p>
     </form>
+
+    <div class="mt-6 pt-5 border-t border-[#E2E8F0]">
+        <h2 class="text-xs font-bold text-[#0F172A]">Masuk Cepat dengan Akun Simulasi</h2>
+        <p class="mt-0.5 text-[11px] text-[#475569]">Pilih salah satu akun demo untuk langsung menguji peran Staf, Teknisi, atau Mahasiswa.</p>
+        <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            @foreach ([
+                ['initials' => 'BS', 'color' => 'from-[#3B82F6] to-[#2563EB]', 'name' => 'Budi Santoso', 'role' => 'Staf Sarpras', 'email' => 'staf@kampus.ac.id'],
+                ['initials' => 'AW', 'color' => 'from-indigo-500 to-indigo-600', 'name' => 'Andi Wijaya', 'role' => 'Teknisi', 'email' => 'teknisi1@kampus.ac.id'],
+                ['initials' => 'SA', 'color' => 'from-emerald-500 to-teal-600', 'name' => 'Siti Aminah', 'role' => 'Mahasiswa', 'email' => 'mahasiswa1@kampus.ac.id'],
+                ['initials' => 'RM', 'color' => 'from-slate-700 to-slate-900', 'name' => 'Rizky Maulana', 'role' => 'Mahasiswa', 'email' => 'mahasiswa2@kampus.ac.id'],
+            ] as $acc)
+                <button type="button" onclick="quickLogin('{{ $acc['email'] }}')"
+                        class="w-full text-left p-3 rounded-xl border border-[#E2E8F0] bg-white/90 hover:border-[#2563EB] hover:bg-blue-50/50 transition flex items-center justify-between gap-2.5 group focus-visible:outline-2 focus-visible:outline-[#2563EB]">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-9 h-9 rounded-full bg-gradient-to-br {{ $acc['color'] }} text-white text-xs font-bold flex items-center justify-center shrink-0">{{ $acc['initials'] }}</span>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-[#0F172A] truncate">{{ $acc['name'] }} <span class="font-medium text-[#2563EB]">· {{ $acc['role'] }}</span></div>
+                            <div class="text-[11px] text-[#475569] truncate">{{ $acc['email'] }}</div>
+                        </div>
+                    </div>
+                    <span class="text-[#475569] group-hover:text-[#2563EB] group-hover:translate-x-0.5 transition text-sm shrink-0">→</span>
+                </button>
+            @endforeach
+        </div>
+    </div>
+
+    <script>
+        function quickLogin(email) {
+            document.getElementById('email').value = email;
+            document.getElementById('password').value = 'password';
+            document.getElementById('login-form').submit();
+        }
+    </script>
 </x-guest-layout>
