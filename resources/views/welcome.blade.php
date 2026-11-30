@@ -72,20 +72,13 @@
                 Laporkan kerusakan fasilitas kampus dan pantau perbaikannya secara transparan hingga tuntas.
             </p>
 
-            <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+            <div class="flex flex-wrap items-center justify-center pt-2">
                 <a href="{{ $createUrl }}"
-                   class="min-h-[48px] px-7 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#10B981] to-[#14B8A6] text-slate-950 text-sm font-bold shadow-[0_10px_28px_rgba(16,185,129,0.35)] hover:from-[#34D399] hover:to-[#2DD4BF] transition">
+                   class="min-h-[48px] px-8 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#10B981] to-[#14B8A6] text-slate-950 text-sm font-bold shadow-[0_10px_28px_rgba(16,185,129,0.35)] hover:from-[#34D399] hover:to-[#2DD4BF] transition">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
                     </svg>
                     Mulai Lapor Sekarang
-                </a>
-                <a href="{{ auth()->check() ? route('dashboard') : route('login') }}"
-                   class="min-h-[48px] px-7 inline-flex items-center gap-2 rounded-xl bg-white/10 border border-white/15 backdrop-blur-md text-white text-sm font-semibold hover:bg-white/15 transition">
-                    <svg class="w-4 h-4 text-[#2DD4BF]" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
-                    </svg>
-                    Pantau Status Tiket
                 </a>
             </div>
 
