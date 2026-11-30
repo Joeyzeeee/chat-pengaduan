@@ -93,6 +93,9 @@ app.use('*', async (c, next) => {
     }
     c.set('unreadCount', unreadCount);
     await next();
+    if (!c.res.headers.has('Cache-Control')) {
+        c.res.headers.set('Cache-Control', 'no-store, private');
+    }
 });
 
 async function requireRole(c: any, ...roles: Role[]): Promise<UserRow | Response> {

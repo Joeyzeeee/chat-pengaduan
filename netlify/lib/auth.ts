@@ -84,18 +84,8 @@ export function getSession(c: HonoContext): SessionPayload | null {
 export async function getCurrentUser(c: HonoContext): Promise<{ user: UserRow | null; csrf: string }> {
     const session = getSession(c);
     if (!session) {
-        // Guest CSRF cookie
-        let guestCsrf = getCookie(c, 'sarpras_guest_csrf');
-        if (!guestCsrf) {
-            guestCsrf = crypto.randomBytes(20).toString('hex');
-            setCookie(c, 'sarpras_guest_csrf', guestCsrf, {
-                httpOnly: true,
-                sameSite: 'Lax',
-                path: '/',
-                maxAge: 3600,
-            });
-        }
-        return { user: null, csrf: guestCsrf };
+        const guestToken = sign(JSON.stringify({ t: 'guest', exp: Date.now() + 2 * 3600_000 }));
+        return { user: null, csrf: guestToken };
     }
 
     const db = getDb();
@@ -103,13 +93,22 @@ export async function getCurrentUser(c: HonoContext): Promise<{ user: UserRow | 
     const user = rows[0] ?? null;
     if (!user) {
         clearSessionCookie(c);
-        return { user: null, csrf: session.csrf };
+        const guestToken = sign(JSON.stringify({ t: 'guest', exp: Date.now() + 2 * 3600_000 }));
+        return { user: null, csrf: guestToken };
     }
     return { user, csrf: session.csrf };
 }
 
 export function verifyCsrf(c: HonoContext, tokenFromForm: string | undefined, expectedCsrf: string): boolean {
-    if (!tokenFromForm || !expectedCsrf) return false;
+    if (!tokenFromForm) return false;
+
+    const session = getSession(c);
+    if (!session) {
+        const guestPayload = verify<{ t: string; exp: number }>(tokenFromForm);
+        return Boolean(guestPayload && guestPayload.t === 'guest' && guestPayload.exp >= Date.now());
+    }
+
+    if (!expectedCsrf) return false;
     const a = Buffer.from(tokenFromForm);
     const b = Buffer.from(expectedCsrf);
     return a.length === b.length && crypto.timingSafeEqual(a, b);
