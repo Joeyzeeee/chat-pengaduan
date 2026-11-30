@@ -84,7 +84,7 @@ export function getSession(c: HonoContext): SessionPayload | null {
 export async function getCurrentUser(c: HonoContext): Promise<{ user: UserRow | null; csrf: string }> {
     const session = getSession(c);
     if (!session) {
-        const guestToken = sign(JSON.stringify({ t: 'guest', exp: Date.now() + 2 * 3600_000 }));
+        const guestToken = sign(JSON.stringify({ t: 'csrf', uid: 0, exp: Date.now() + 12 * 3600_000 }));
         return { user: null, csrf: guestToken };
     }
 
@@ -93,7 +93,7 @@ export async function getCurrentUser(c: HonoContext): Promise<{ user: UserRow | 
     const user = rows[0] ?? null;
     if (!user) {
         clearSessionCookie(c);
-        const guestToken = sign(JSON.stringify({ t: 'guest', exp: Date.now() + 2 * 3600_000 }));
+        const guestToken = sign(JSON.stringify({ t: 'csrf', uid: 0, exp: Date.now() + 12 * 3600_000 }));
         return { user: null, csrf: guestToken };
     }
     return { user, csrf: session.csrf };
@@ -103,15 +103,25 @@ export function verifyCsrf(c: HonoContext, tokenFromForm: string | undefined, ex
     if (!tokenFromForm) return false;
 
     const session = getSession(c);
-    if (!session) {
-        const guestPayload = verify<{ t: string; exp: number }>(tokenFromForm);
-        return Boolean(guestPayload && guestPayload.t === 'guest' && guestPayload.exp >= Date.now());
+
+    // 1. Exact match with active session CSRF token
+    if (session && expectedCsrf) {
+        const a = Buffer.from(tokenFromForm);
+        const b = Buffer.from(expectedCsrf);
+        if (a.length === b.length && crypto.timingSafeEqual(a, b)) {
+            return true;
+        }
     }
 
-    if (!expectedCsrf) return false;
-    const a = Buffer.from(tokenFromForm);
-    const b = Buffer.from(expectedCsrf);
-    return a.length === b.length && crypto.timingSafeEqual(a, b);
+    // 2. Valid HMAC-signed CSRF token (handles guest forms, multi-tab, and serverless cold starts)
+    const signedPayload = verify<{ t: string; uid?: number; exp: number }>(tokenFromForm);
+    if (signedPayload && (signedPayload.t === 'csrf' || signedPayload.t === 'guest') && signedPayload.exp >= Date.now()) {
+        if (!session || !signedPayload.uid || signedPayload.uid === session.uid) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 export function setFlash(c: HonoContext, flash: FlashPayload): void {
