@@ -1,0 +1,10 @@
+.git
+.env
+node_modules
+vendor
+database/*.sqlite
+database/*.sqlite-shm
+database/*.sqlite-wal
+storage/app/private/*
+storage/logs/*.log
+tests

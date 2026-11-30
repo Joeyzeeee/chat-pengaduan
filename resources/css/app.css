@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer components {
+    .glass-bg {
+        background-color: #eef4ff;
+        background-image:
+            radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.14) 0px, transparent 50%),
+            radial-gradient(at 100% 10%, rgba(56, 189, 248, 0.14) 0px, transparent 48%),
+            radial-gradient(at 50% 100%, rgba(99, 102, 241, 0.10) 0px, transparent 52%);
+        background-attachment: fixed;
+    }
+
+    .glass-card {
+        @apply bg-gradient-to-br from-white/95 via-white/85 to-blue-50/70 backdrop-blur-xl border border-white/90 shadow-[0_8px_30px_rgba(37,99,235,0.08)] rounded-2xl;
+    }
+
+    .glass-nav {
+        @apply bg-gradient-to-r from-white/65 via-white/55 to-blue-50/50 backdrop-blur-2xl border-b border-white/60 shadow-[0_4px_20px_rgba(15,23,42,0.04)];
+    }
+
+    .glass-hero {
+        @apply bg-gradient-to-br from-[#4F7DF3] via-[#2563EB] to-[#1E40AF] text-white rounded-2xl shadow-[0_14px_34px_rgba(37,99,235,0.28)] ring-1 ring-inset ring-white/25;
+    }
+
+    .kpi-card-blue {
+        @apply bg-gradient-to-br from-white/95 via-blue-50/75 to-sky-100/65 backdrop-blur-xl border border-white/90 shadow-[0_8px_24px_rgba(37,99,235,0.08)] rounded-2xl;
+    }
+
+    .kpi-card-indigo {
+        @apply bg-gradient-to-br from-white/95 via-indigo-50/75 to-blue-100/60 backdrop-blur-xl border border-white/90 shadow-[0_8px_24px_rgba(79,70,229,0.08)] rounded-2xl;
+    }
+
+    .kpi-card-emerald {
+        @apply bg-gradient-to-br from-white/95 via-emerald-50/75 to-teal-100/60 backdrop-blur-xl border border-white/90 shadow-[0_8px_24px_rgba(16,185,129,0.08)] rounded-2xl;
+    }
+
+    .kpi-card-amber {
+        @apply bg-gradient-to-br from-white/95 via-amber-50/80 to-orange-100/55 backdrop-blur-xl border border-white/90 shadow-[0_8px_24px_rgba(245,158,11,0.08)] rounded-2xl;
+    }
+
+    .kpi-card-red {
+        @apply bg-gradient-to-br from-white/95 via-red-50/80 to-rose-100/65 backdrop-blur-xl border border-red-200/80 shadow-[0_8px_24px_rgba(239,68,68,0.10)] rounded-2xl;
+    }
+
+    .btn-primary {
+        @apply min-h-[44px] px-5 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#3B82F6] via-[#2563EB] to-[#1D4ED8] text-white text-sm font-semibold hover:from-[#2563EB] hover:to-[#1E40AF] active:scale-[0.99] transition shadow-[0_6px_18px_rgba(37,99,235,0.28)] ring-1 ring-inset ring-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:opacity-60 disabled:cursor-not-allowed;
+    }
+
+    .btn-secondary {
+        @apply min-h-[44px] px-5 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-b from-white to-slate-50/90 border border-[#E2E8F0] text-[#0F172A] text-sm font-semibold hover:from-blue-50/80 hover:to-white transition shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB];
+    }
+
+    .input-field {
+        @apply block w-full min-h-[44px] rounded-xl border-[#E2E8F0] bg-white/90 text-sm text-[#0F172A] shadow-sm focus:border-[#2563EB] focus:ring-[#2563EB];
+    }
+}
