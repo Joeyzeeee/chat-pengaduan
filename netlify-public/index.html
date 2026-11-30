@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SARPRAS Kampus - Konfigurasi Backend Diperlukan</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background: #0B1120; color: #F8FAFC; margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+        .card { max-width: 560px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 28px; line-height: 1.6; }
+        h1 { margin: 0 0 12px; font-size: 20px; color: #2DD4BF; }
+        code { background: rgba(255,255,255,0.12); padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+        ol { padding-left: 20px; color: #CBD5E1; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Netlify Terhubung — Tinggal 1 Langkah Lagi</h1>
+        <p style="font-size:14px;color:#CBD5E1;">Aplikasi ini memakai Laravel + SQLite. Agar semua fitur berjalan penuh melalui domain Netlify ini:</p>
+        <ol>
+            <li>Deploy repo <code>Joeyzeeee/chat-pengaduan</code> ke <strong>Render</strong> atau <strong>Railway</strong> (otomatis memakai <code>Dockerfile</code>).</li>
+            <li>Salin URL backend yang didapat (misalnya <code>https://chat-pengaduan.onrender.com</code>).</li>
+            <li>Di Netlify → <strong>Site configuration → Environment variables</strong>, tambahkan <code>BACKEND_URL</code> dengan URL tersebut, lalu klik <strong>Trigger deploy</strong>.</li>
+        </ol>
+    </div>
+</body>
+</html>
